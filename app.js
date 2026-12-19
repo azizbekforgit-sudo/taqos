@@ -134,6 +134,22 @@ V.bosh = () => {
     </div>
   </div></section>
 
+  <section class="band"><div class="wrap">
+    <h2>Ichkarida nima bo'ladi</h2>
+    <p class="muted lead2">Taqqos oddiy sayt va sun'iy intellektni birga ishlatadi. Har bir qadamda kim nima qilishi ochiq ko'rsatilgan.</p>
+    <div class="flow">
+      ${[
+        ['Ro\'yxatni o\'qish', 'Sun\'iy intellekt', 'Rasm, Excel yoki Telegram postdan har bir tovarning nomi, kodi va narxini ajratib oladi. «152 ming», «152k» kabi yozuvlarni so\'mga aylantiradi, sarlavha va izohlarni tashlab ketadi.'],
+        ['Bir xil tovarlarni bog\'lash', 'Sun\'iy intellekt', '«Колодки торм. пер. Nexia» va «Kolodka old Nexia3» bitta tovar ekanini tushunadi. Original va arzon nusxani (Xitoy, аналог) alohida saqlaydi. Ikkilansa, qatorni belgilab qo\'yadi va siz «ha» yoki «yo\'q» deysiz.'],
+        ['Jadval va eng arzon narx', 'Sayt', 'Hamma narxlarni bitta jadvalga qo\'yadi, har tovar bo\'yicha eng arzonini yashil bilan ko\'rsatadi. Qidirish va turkum bo\'yicha saralash bor.'],
+        ['Nakladnoyni o\'qish', 'Sun\'iy intellekt', 'O\'tgan oy olgan nakladnoylaringiz rasmidan har bir qatorni o\'qib, jadvaldagi tovarga bog\'laydi.'],
+        ['Ortiqcha to\'lovni hisoblash', 'Sayt', 'Siz to\'lagan narx bilan eng arzon narx orasidagi farqni miqdorga ko\'paytirib, oyiga qancha ortiqcha ketayotganini hisoblaydi.'],
+        ['Savdolashish xati', 'Sun\'iy intellekt', 'Tanlagan tovarlaringiz bo\'yicha hozirgi yetkazib beruvchingizga Telegram xat yozadi: ohangini (yumshoq, oddiy, qat\'iy) va tilini (o\'zbekcha, ruscha) o\'zingiz tanlaysiz.']
+      ].map(([h, who, t], i) => `<div class="frow"><div class="fnum">${i + 1}</div><div><h3>${h} <span class="tag ${who === 'Sayt' ? 'tag-site' : 'tag-ai'}">${who}</span></h3><p class="muted">${t}</p></div></div>`).join('')}
+    </div>
+    <p class="note">Xatni yuborish va narxni kelishish har doim sizning qo'lingizda: Taqqos hech kimga o'zi xabar yubormaydi.</p>
+  </div></section>
+
   <section class="band band-ink"><div class="wrap split">
     <div>
       <h2>Yetkazib beruvchini almashtirmang. Undan arzonroq oling.</h2>
@@ -154,6 +170,27 @@ Sizdan olishni davom ettirmoqchimiz. Shu narxlarga yaqinlashtirib bera olasizmi?
     <p class="muted" style="margin-top:8px">Bu raqamlar haqiqiy emas, namuna ma'lumotdan hisoblangan. Oilaviy avtoehtiyot qismlar do'konimizning haqiqiy raqamlari bilan almashtiriladi.</p>
   </div></section>
 
+  <section class="band"><div class="wrap">
+    <h2>Kimlar uchun</h2>
+    <div class="cards3">
+      <div class="card"><h3>Avtoehtiyot qismlar do'koni</h3><p class="muted">Bir nechta ulgurji yetkazib beruvchidan mol oladigan, har hafta yangi narx ro'yxati keladigan do'konlar. Taqqos aynan shular uchun boshlangan.</p></div>
+      <div class="card"><h3>Kichik ulgurji savdo</h3><p class="muted">Bir tovarni 3-4 joydan olish mumkin bo'lgan har qanday savdo: qurilish mollari, maishiy kimyo, oziq-ovqat.</p></div>
+      <div class="card"><h3>Xarid bilan shug'ullanuvchi xodim</h3><p class="muted">Kimdan qancha olishni hal qiladigan odam. Excel bilan soatlab o'tirish o'rniga bir necha daqiqada tayyor jadval oladi.</p></div>
+    </div>
+  </div></section>
+
+  <section class="band band-soft"><div class="wrap">
+    <h2>Nimani olasiz</h2>
+    <div class="cards3">
+      <div class="card"><h3>Bitta toza jadval</h3><p class="muted">Turli formatdagi ro'yxatlar o'rniga hamma narx bir joyda, bir xil nomlar bilan.</p></div>
+      <div class="card"><h3>Ortiqcha to'lov raqami</h3><p class="muted">«Qimmatroq olyapman shekilli» emas, aniq summa: qaysi yetkazib beruvchida, qaysi tovarda, qancha.</p></div>
+      <div class="card"><h3>Tayyor xat</h3><p class="muted">Hamkoringiz bilan munosabatni buzmasdan narx tushirishni so'raydigan xat. Nusxalab, Telegramga tashlaysiz.</p></div>
+      <div class="card"><h3>Vaqt</h3><p class="muted">Ro'yxatlarni qo'lda solishtirishga ketadigan soatlar o'rniga bir necha daqiqa.</p></div>
+      <div class="card"><h3>Nasiya saqlanadi</h3><p class="muted">Yetkazib beruvchini almashtirish shart emas. Undan arzonroq olish maqsad.</p></div>
+      <div class="card"><h3>Hech narsa o'rnatmaysiz</h3><p class="muted">Brauzerda ochiladi: telefonda ham, kompyuterda ham.</p></div>
+    </div>
+  </div></section>
+
   <section class="band band-soft"><div class="wrap">
     <h2>Ma'lumotingiz faqat sizniki</h2>
     <p class="muted" style="max-width:46em;font-size:17px">Narxlaringizni boshqa hech kim ko'rmaydi. Viloyat narxlariga faqat roziligingiz bilan qo'shiladi: nomingiz chiqmaydi, narx kamida 5 do'konda bo'lsagina ko'rsatiladi.</p>
@@ -166,6 +203,21 @@ Sizdan olishni davom ettirmoqchimiz. Shu narxlarga yaqinlashtirib bera olasizmi?
       <div class="card"><h3>Do'kon — 79 000 so'm / oy</h3><p class="muted">Cheksiz ro'yxat, savdolashish xatlari, har oy hisobot.</p></div>
     </div>
     <div class="actions"><a class="btn btn-main" href="#yuklash">Sinab ko'rish</a></div>
+  </div></section>
+
+  <section class="band band-soft" id="savollar"><div class="wrap">
+    <h2>Ko'p so'raladigan savollar</h2>
+    <div class="faq">
+      ${[
+        ['Qanday formatdagi ro\'yxatni yuklasam bo\'ladi?', 'Rasm (JPG, PNG), Excel (XLSX, XLS), CSV yoki oddiy matn. Telegram postni nusxalab, matn maydoniga qo\'yish mumkin. Rus va o\'zbek tilida, qisqartma va xatolar bilan bo\'lsa ham o\'qiydi.'],
+        ['Sun\'iy intellekt xato qilsa-chi?', 'Ikkilangan joylarni Taqqos belgilab qo\'yadi. Jadvalda «Nega bir tovar?» tugmasini bosib, sababini ko\'rasiz va «To\'g\'ri» yoki «Bu boshqa tovar» deysiz. Narxlarni xatga qo\'yishdan oldin ko\'zdan kechirib chiqing.'],
+        ['Yetkazib beruvchim boshqalarning nomini bilib qoladimi?', 'Yo\'q. Xatda «boshqa joyda» deb yoziladi, boshqa yetkazib beruvchilarning nomi chiqmaydi.'],
+        ['Xatni Taqqos o\'zi yuboradimi?', 'Yo\'q. Xat tayyor bo\'ladi, siz uni o\'qib, kerak bo\'lsa tuzatib, o\'zingiz yuborasiz.'],
+        ['Narxlarimni kim ko\'radi?', 'Faqat siz. Viloyat narxlariga faqat roziligingiz bilan, nomingizsiz qo\'shiladi va narx kamida 5 do\'konda bo\'lsagina ko\'rsatiladi.'],
+        ['Hozir nimani sinab ko\'rsam bo\'ladi?', '«Namuna ro\'yxatlar bilan sinash» tugmasi o\'ylab topilgan 5 ta yetkazib beruvchi bilan butun yo\'lni ko\'rsatadi: jadval, ortiqcha to\'lov va xat. O\'z faylingizni o\'qitish sun\'iy intellekt ulangan sahifada ishlaydi.'],
+        ['Telegram bot bo\'ladimi?', 'Ha, rejada bor: ro\'yxatni to\'g\'ridan-to\'g\'ri botga tashlash mumkin bo\'ladi.']
+      ].map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}
+    </div>
   </div></section>`;
 };
 
@@ -755,7 +807,7 @@ function render() {
   document.querySelectorAll('.panel').forEach(p => p.parentElement.remove());
   let h = location.hash.slice(1) || 'bosh';
   let anchor = null;
-  if (h === 'qanday' || h === 'narx') { anchor = h; h = 'bosh'; }
+  if (h === 'qanday' || h === 'narx' || h === 'savollar') { anchor = h; h = 'bosh'; }
   if (!V[h]) h = 'bosh';
   if (h === 'oqish' && !runReq) { location.replace('#' + (ST.products.length ? 'jadval' : 'yuklash')); return; }
   if (h === 'oqish') runReq = false;
