@@ -5,6 +5,10 @@
 - **Jonli sayt (AI bilan):** https://claude.ai/artifact/9eJU4jmCM3mAStueei73Ji
 - **Hackathon muammosi:** ro'yxatdagi 19-muammo (Savdo-sanoat palatasi: "bozordagi real narxlar bazasi yo'q, tadbirkor xaridda vaqt va pul yo'qotadi").
 
+![Taqqos bosh sahifasi](rasmlar/1-bosh-sahifa.jpg)
+
+> Rasmlardagi barcha yetkazib beruvchilar, narxlar va raqamlar **o'ylab topilgan namuna ma'lumot**.
+
 ---
 
 ## Qanday muammoni hal qiladi
@@ -25,6 +29,32 @@ Asosiy fikr: do'kon yetkazib beruvchisini osongina almashtira olmaydi, chunki un
 | 6 | Natija | Javob kelsa natija qanday ko'rinishining namunasi (hozircha o'ylab topilgan javob, haqiqiy javob hali yo'q) |
 
 Qo'shimcha: "Viloyat narxlari" sahifasi kelajakdagi anonim narx indeksining namunasi.
+
+### Ekranlar
+
+**1. Ro'yxatlarni yuklash.** Rasm, Excel, CSV yoki Telegram post tashlanadi.
+
+![Ro'yxatlarni yuklash](rasmlar/2-royxat-yuklash.jpg)
+
+**2. O'qish.** Har bir ro'yxat AI bilan o'qiladi va tovarlarga ajratiladi.
+
+![Ro'yxatlar o'qildi](rasmlar/3-oqish.jpg)
+
+**3. Jadval.** Bir xil tovar bitta qatorda, har tovarning eng arzon narxi ajratib ko'rsatilgan.
+
+![Taqqoslash jadvali](rasmlar/4-jadval.jpg)
+
+**4. Shubhali moslikni tasdiqlash.** AI ikkilangan joyda sababini oddiy tilda yozadi, ega "To'g'ri" yoki "Bu boshqa tovar" deydi.
+
+![Moslikni tasdiqlash](rasmlar/5-tasdiqlash.jpg)
+
+**5. Ortiqcha to'lov.** Nakladnoylardagi narx eng arzon narx bilan solishtiriladi.
+
+![Ortiqcha to'lov hisobi](rasmlar/6-ortiqcha-tolov.jpg)
+
+**6. Savdolashish xati.** Hozirgi yetkazib beruvchiga tayyor Telegram xat (boshqa yetkazib beruvchilarning nomi aytilmaydi).
+
+![Savdolashish xati](rasmlar/7-savdolashish-xati.jpg)
 
 ## AI qayerda va qanday ishlatilgan
 
@@ -47,6 +77,7 @@ Oddiy statik sayt: build, server yoki o'rnatish kerak emas.
 | `style.css` | Dizayn. Ranglar faylning boshida CSS o'zgaruvchilarda, dizayner ularni bitta joyda almashtiradi |
 | `data.js` | Namuna ma'lumot: 5 yetkazib beruvchi, tovarlar, nakladnoylar (o'ylab topilgan) |
 | `sinov-fayllar/` | Jonli o'qishni sinash uchun fayllar (pastda) |
+| `rasmlar/` | README uchun sayt ekranlari |
 
 - **Holat** brauzerning `localStorage`ida saqlanadi: sahifa yangilansa ham jadval yo'qolmaydi.
 - **AI chaqiruvi** claude.ai Artifact muhitining `sample` imkoniyati orqali (`claude.use('sample')`). Shuning uchun API kalit kodda yo'q va to'lov tizimi kerak emas.
