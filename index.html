@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taqqos</title>
+<meta name="claude:search" content="Taqqos: do'kon egalari uchun ulgurji narxlarni solishtirish sayti. Yetkazib beruvchilarning tartibsiz narx ro'yxatlari (rasm, Excel, Telegram post) bitta jadvalga yig'iladi, eng arzoni yashil bilan ko'rsatiladi, ortiqcha to'lov hisoblanadi va savdolashish xati yoziladi. Narx solishtirish, Skyscanner kabi, ulgurji xarid uchun.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Caveat:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#bosh"><span class="logo-mark">T</span>Taqqos</a>
+    <nav class="top-nav" id="topnav">
+      <a href="#qanday">Qanday ishlaydi</a>
+      <a href="#viloyat">Viloyat narxlari</a>
+      <a href="#narx">Necha pul turadi</a>
+    </nav>
+    <a class="btn btn-main" href="#yuklash" id="top-cta">Demoni ko'rish</a>
+  </div>
+</header>
+
+<nav class="steps" id="steps" hidden>
+  <div class="wrap steps-in">
+    <a href="#yuklash" data-s="yuklash"><b>1</b> Ro'yxatlar</a>
+    <a href="#jadval" data-s="jadval"><b>2</b> Jadval</a>
+    <a href="#tejash" data-s="tejash"><b>3</b> Ortiqcha to'lov</a>
+    <a href="#xat" data-s="xat"><b>4</b> Xat</a>
+    <a href="#natija" data-s="natija"><b>5</b> Natija</a>
+  </div>
+</nav>
+
+<main id="view"><p class="wrap" style="padding:80px 16px">Taqqos yuklanmoqda...</p></main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span><b>Taqqos</b> · Navoiy · 2026 · Hackathon loyihasi</span>
+    <span>Telegram bot: tez orada</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
