@@ -654,7 +654,15 @@ function bindXat() {
     if (sample) {
       const prompt = `Do'kon egasi nomidan uning ulgurji yetkazib beruvchisi "${sup.name}"ga Telegram xabar yoz. Maqsad: narxni tushirishni so'rash, lekin munosabatni buzmaslik (do'kon unga nasiyaga ishlaydi va undan olishni davom ettirmoqchi).
 Ohang: ${xs.tone}. Til: ${xs.lang === 'Ruscha' ? 'rus tili' : "o'zbek tili (lotin), jonli so'zlashuv, «aka» deb murojaat"}.
-Qoidalar: boshqa yetkazib beruvchilarning nomini aytma ("boshqa joyda" de). Qisqa: 4-6 gap, keyin tovarlar ro'yxati "1. nomi: sizda X → boshqa joyda Y" ko'rinishida. Markdown, yulduzcha, emoji ishlatma. Imzo qo'yma. Faqat xat matnini qaytar.
+Savdolashish qoidalari:
+1. Hurmat bilan boshla: salom, hol-ahvol so'rash, o'zbek savdogarlari bir-biriga yozgandek samimiy.
+2. Uzoq hamkorlik va nasiya uchun rahmat ayt. Do'kon shu yetkazib beruvchidan olishni davom ettirmoqchi ekanini aniq yoz.
+3. Aniq dalil ber: tovar nomi, uning narxi va boshqa joydagi arzonroq narx. Taxmin yoki mubolag'a qilma.
+4. Boshqa yetkazib beruvchilarning nomini aytma ("boshqa joyda" de).
+5. Talab qilma, so'ra: "yaqinlashtirib bera olasizmi?" kabi. Yetkazib beruvchiga ham foydali yo'l taklif qil (masalan, kattaroq yoki muntazam buyurtma).
+6. "Boshqasiga o'tamiz" deb qo'rqitma. Faqat ohang qat'iy bo'lsa, buni bitta xushmuomala gap bilan aytish mumkin.
+7. Aniq keyingi qadam bilan tugat: qachongacha javob kutilayotgani yoki yangi narx ro'yxatini yuborishni so'rash.
+Shakl: qisqa, Telegram xabariga sig'adigan 4-6 gap, keyin tovarlar ro'yxati "1. nomi: sizda X → boshqa joyda Y" ko'rinishida. Markdown, yulduzcha, emoji ishlatma. Imzo qo'yma. Faqat xat matnini qaytar.
 Tovarlar (narx so'mda, birinchisi sizniki, ikkinchisi boshqa joydagi eng arzon):
 ${list.map(x => `- ${x.p.name}: ${x.mine} → ${x.other}`).join('\n')}`;
       try {

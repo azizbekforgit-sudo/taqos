@@ -58,13 +58,32 @@ Qo'shimcha: "Viloyat narxlari" sahifasi kelajakdagi anonim narx indeksining namu
 
 ## AI qayerda va qanday ishlatilgan
 
-AI uchta joyda ishlaydi, qolgan hamma hisob (eng arzon narx, ortiqcha to'lov, tejash) oddiy JavaScript bilan qilinadi. Shunday qilib raqamlar har doim tekshiriladigan va takrorlanadigan bo'ladi.
+AI to'rtta joyda ishlaydi, qolgan hamma hisob (eng arzon narx, ortiqcha to'lov, tejash) oddiy JavaScript bilan qilinadi. Shunday qilib raqamlar har doim tekshiriladigan va takrorlanadigan bo'ladi.
 
 1. **Ro'yxatni o'qish** (`EXTRACT`, `app.js`). Rasm to'g'ridan-to'g'ri modelga beriladi. Excel avval brauzerda SheetJS bilan CSV ga aylantiriladi, matn esa o'zi beriladi. Model qat'iy JSON qaytaradi: `{supplier, items:[{name, code, price}]}`. "152 ming", "152k" kabi yozuvlar so'mga aylantiriladi, dollar va narxsiz qatorlar tashlanadi.
 2. **Bir xil tovarni topish** (`MATCH`). Barcha ro'yxatlarning qatorlari bitta so'rovda beriladi, model ularni guruhlaydi. Qoida: bir xil qism, mashina, tomon (old/orqa) va hajm; original va Xitoy nusxasi alohida guruh. Har guruhda `sure` (ishonchli yoki yo'q) va `reason` (nega bir tovar deb hisoblandi) bor. `sure=false` bo'lgan qatorlar jadvalda sariq bo'lib, egadan tasdiq so'raydi.
-3. **Nakladnoyni o'qish** (`INVOICE`) va **xat yozish**. Nakladnoy rasmi jadvaldagi tovar id'lariga bog'lanadi. Xat oqim (streaming) bilan yoziladi; AI ishlamasa, tayyor andoza ishlatiladi.
+3. **Nakladnoyni o'qish** (`INVOICE`). Nakladnoy rasmi jadvaldagi tovar id'lariga bog'lanadi.
+4. **Savdolashish xatini yozish** (`bindXat`, pastda batafsil). Xat oqim (streaming) bilan yoziladi; AI ishlamasa, tayyor andoza ishlatiladi.
 
 Model natijasi har doim tekshiriladi: noto'g'ri JSON, narxsiz qator yoki bo'sh javob xato sifatida ko'rsatiladi va "Qayta urinish" tugmasi chiqadi. Hech bir guruhga kirmagan qator yo'qolmaydi, alohida tovar bo'lib qoladi.
+
+
+### Xat yozish uchun AI'ga berilgan savdolashish qoidalari
+
+Biz modelni o'zimiz o'qitmadik. Uning o'rniga har safar xat yozishdan oldin AI'ga yozma qoidalar beriladi (kodda: `app.js`, `bindXat` ichidagi `prompt`). Maqsad: yetkazib beruvchi narxni tushirishga rozi bo'lsin, lekin munosabat buzilmasin, chunki do'kon undan nasiyaga oladi.
+
+| Ko'nikma | AI'ga berilgan qoida |
+|---|---|
+| Xushmuomalalik | Salom va hol-ahvol bilan boshlash, o'zbek savdogarlari bir-biriga yozgandek samimiy, «aka» deb murojaat |
+| Munosabatni saqlash | Uzoq hamkorlik va nasiya uchun rahmat aytish, undan olishni davom ettirish niyatini aniq yozish |
+| Dalil bilan ishontirish | Har tovar uchun aniq raqam: "sizda X, boshqa joyda Y". Taxmin va mubolag'a yo'q |
+| Maxfiylik | Boshqa yetkazib beruvchining nomi aytilmaydi, faqat "boshqa joyda" |
+| Talab emas, so'rov | "Yaqinlashtirib bera olasizmi?" Yetkazib beruvchiga ham foyda taklif qilinadi (kattaroq yoki muntazam buyurtma) |
+| Qo'rqitmaslik | "Boshqasiga o'tamiz" deyilmaydi; faqat egasi "Qat'iy" ohangni tanlasa, bitta xushmuomala gap bilan |
+| Aniq keyingi qadam | Xat javob muddati yoki yangi narx ro'yxatini so'rash bilan tugaydi |
+| Telegram shakli | 4-6 gap va tovarlar ro'yxati; markdown, emoji, imzo yo'q |
+
+Do'kon egasi o'zi ham tanlaydi: **ohang** (Yumshoq, Oddiy, Qat'iy) va **til** (o'zbekcha lotin yoki ruscha). Xat hech qachon o'zi yuborilmaydi: ega o'qiydi, kerak bo'lsa tuzatadi va o'zi yuboradi.
 
 ## Texnik tuzilish
 
