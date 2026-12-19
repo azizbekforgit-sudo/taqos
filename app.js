@@ -75,7 +75,7 @@ function srcPreview(format, rows, tag) {
   rows = rows.slice(0, 4);
   const t = tag ? `<span class="src-tag">${esc(tag)}</span>` : '';
   if (format === 'excel') return `<div class="src src-excel"><table><tr><td>Наименование</td><td>Цена</td></tr>${rows.map(r => `<tr><td>${esc(r.raw)}</td><td>${fmt(r.price)}</td></tr>`).join('')}</table></div>`;
-  if (format === 'telegram') return `<div class="src src-tg">${t}<b>📦 Optom narxlar</b><br>${rows.map(r => esc(r.raw.includes('ming') ? r.raw : r.raw + ' — ' + fmt(r.price))).join('<br>')}</div>`;
+  if (format === 'telegram') return `<div class="src src-tg">${t}<b>Optom narxlar</b><br>${rows.map(r => esc(r.raw.includes('ming') ? r.raw : r.raw + ' — ' + fmt(r.price))).join('<br>')}</div>`;
   if (format === 'rasm') return `<div class="src src-paper">${rows.map(r => `${esc(r.raw)} - ${fmt(r.price / 1000)}`).join('<br>')}</div>`;
   return `<div class="src">${t}${rows.map(r => esc(r.raw) + ' — ' + fmt(r.price)).join('<br>')}</div>`;
 }
@@ -86,139 +86,77 @@ const namunaNote = () => ST.source === 'namuna' ? `<p class="note">Namuna ma'lum
 const V = {};
 
 /* ---------- 1. Bosh sahifa ---------- */
-V.bosh = () => {
-  const ds = D.suppliers;
-  const dp = D.products;
-  const S0 = ST; ST = { ...blank(), suppliers: ds, products: dp, invoices: D.invoices };
-  const op = overpay(); const letterItems = gapItems('anvar');
-  ST = S0;
-  const ex = dp.slice(0, 4);
-  const mini = `<div class="clean"><table><tr><th>Tovar</th>${ds.slice(0, 3).map(s => `<th>${esc(s.name.split(' ')[0])}</th>`).join('')}</tr>${ex.map(p => {
-    const b = Math.min(...ds.slice(0, 3).map(s => p.offers[s.id]?.price || 9e9));
-    return `<tr><td>${esc(p.name.replace('Tormoz kolodkasi', 'Kolodka').replace('Tormoz diski', 'Disk').replace(', ', ' '))}</td>${ds.slice(0, 3).map(s => { const o = p.offers[s.id]; return `<td class="${o && o.price === b ? 'best' : ''}">${o ? fmt(o.price) : '—'}</td>`; }).join('')}</tr>`;
-  }).join('')}</table></div>`;
-  const sampleRows = id => dp.filter(p => p.offers[id]).map(p => p.offers[id]);
-  return `
-  <section class="hero"><div class="wrap hero-in">
-    <div>
-      <h1>Yetkazib beruvchilaringizdan kim arzon? 20 soniyada bilib oling.</h1>
-      <p class="lead">Narx ro'yxatini rasm, Excel yoki Telegram post holida tashlang. Taqqos hammasini bitta jadvalga yig'adi va qancha ortiqcha to'layotganingizni ko'rsatadi.</p>
-      <div class="hero-btns"><a class="btn btn-main" href="#yuklash">Sinab ko'rish</a><a class="btn" href="#qanday">Qanday ishlaydi</a></div>
-    </div>
-    <div class="mess" aria-label="Tartibsiz ro'yxatlardan toza jadvalga">
-      <div class="mess-left">
-        ${srcPreview('rasm', sampleRows('sardor').slice(0, 3))}
-        ${srcPreview('excel', sampleRows('anvar').slice(0, 3))}
-        ${srcPreview('telegram', sampleRows('jasur').slice(0, 2))}
-      </div>
-      <div class="arrow">→</div>
-      <div>${mini}<p class="note" style="color:#2b4a37;margin-top:10px">Yashil: eng arzon narx</p></div>
-    </div>
-  </div></section>
-
-  <section class="band"><div class="wrap">
-    <h2>Pul ko'rinmay ketadi</h2>
-    <div class="cards3">
-      <div class="card"><h3>Narxlar tartibsiz</h3><p class="muted">Har yetkazib beruvchi narxni o'zicha yuboradi: qog'oz rasmi, ruscha Excel, Telegram post.</p></div>
-      <div class="card"><h3>Bir tovar, o'nta nom</h3><p class="muted">«Kolodka old Nexia3» va «Колодки тормозные передние Нексия 3» bir narsa. Buni qo'lda topib chiqish qiyin.</p></div>
-      <div class="card"><h3>Hech kim solishtirmaydi</h3><p class="muted">20 ta yetkazib beruvchi va 500 ta tovarni har hafta solishtirishga vaqt yo'q. Ortiqcha to'lov sezilmay qoladi.</p></div>
-    </div>
-  </div></section>
-
-  <section class="band band-soft" id="qanday"><div class="wrap">
-    <h2>Qanday ishlaydi</h2>
-    <div class="cards3">
-      <div class="card"><div class="stepnum">1</div><h3>Tashlang</h3><p class="muted">Narx ro'yxatlarini yuboring: rasm, Excel yoki Telegram post. Rus va o'zbek tilida bo'laveradi.</p></div>
-      <div class="card"><div class="stepnum">2</div><h3>Solishtiring</h3><p class="muted">Taqqos bir xil tovarlarni topadi va har biri kimda eng arzonligini yashil bilan ko'rsatadi.</p></div>
-      <div class="card"><div class="stepnum">3</div><h3>Savdolashing</h3><p class="muted">Taqqos hozirgi yetkazib beruvchingizga yumshoq xat yozib beradi: «shu narxga tushira olasizmi?»</p></div>
-    </div>
-  </div></section>
-
-  <section class="band"><div class="wrap">
-    <h2>Ichkarida nima bo'ladi</h2>
-    <p class="muted lead2">Taqqos oddiy sayt va sun'iy intellektni birga ishlatadi. Har bir qadamda kim nima qilishi ochiq ko'rsatilgan.</p>
-    <div class="flow">
-      ${[
-        ['Ro\'yxatni o\'qish', 'Sun\'iy intellekt', 'Rasm, Excel yoki Telegram postdan har bir tovarning nomi, kodi va narxini ajratib oladi. «152 ming», «152k» kabi yozuvlarni so\'mga aylantiradi, sarlavha va izohlarni tashlab ketadi.'],
-        ['Bir xil tovarlarni bog\'lash', 'Sun\'iy intellekt', '«Колодки торм. пер. Nexia» va «Kolodka old Nexia3» bitta tovar ekanini tushunadi. Original va arzon nusxani (Xitoy, аналог) alohida saqlaydi. Ikkilansa, qatorni belgilab qo\'yadi va siz «ha» yoki «yo\'q» deysiz.'],
-        ['Jadval va eng arzon narx', 'Sayt', 'Hamma narxlarni bitta jadvalga qo\'yadi, har tovar bo\'yicha eng arzonini yashil bilan ko\'rsatadi. Qidirish va turkum bo\'yicha saralash bor.'],
-        ['Nakladnoyni o\'qish', 'Sun\'iy intellekt', 'O\'tgan oy olgan nakladnoylaringiz rasmidan har bir qatorni o\'qib, jadvaldagi tovarga bog\'laydi.'],
-        ['Ortiqcha to\'lovni hisoblash', 'Sayt', 'Siz to\'lagan narx bilan eng arzon narx orasidagi farqni miqdorga ko\'paytirib, oyiga qancha ortiqcha ketayotganini hisoblaydi.'],
-        ['Savdolashish xati', 'Sun\'iy intellekt', 'Tanlagan tovarlaringiz bo\'yicha hozirgi yetkazib beruvchingizga Telegram xat yozadi: ohangini (yumshoq, oddiy, qat\'iy) va tilini (o\'zbekcha, ruscha) o\'zingiz tanlaysiz.']
-      ].map(([h, who, t], i) => `<div class="frow"><div class="fnum">${i + 1}</div><div><h3>${h} <span class="tag ${who === 'Sayt' ? 'tag-site' : 'tag-ai'}">${who}</span></h3><p class="muted">${t}</p></div></div>`).join('')}
-    </div>
-    <p class="note">Xatni yuborish va narxni kelishish har doim sizning qo'lingizda: Taqqos hech kimga o'zi xabar yubormaydi.</p>
-  </div></section>
-
-  <section class="band band-ink"><div class="wrap split">
-    <div>
-      <h2>Yetkazib beruvchini almashtirmang. Undan arzonroq oling.</h2>
-      <p style="font-size:18px;opacity:.85">Nasiyangiz saqlanadi. Taqqos boshqa joydagi narxni dalil qilib, hozirgi hamkoringizga hurmat bilan xat yozadi. Boshqa yetkazib beruvchilarning nomi xatda chiqmaydi.</p>
-    </div>
-    <div class="bubble">Assalomu alaykum, Anvar aka! Siz bilan uzoq ishlayapmiz, rahmat.
-${letterItems.length} ta tovarni boshqa joyda arzonroq taklif qilishyapti. Masalan, ${esc(letterItems[0].p.name)}: sizda ${fmt(letterItems[0].mine)}, boshqa joyda ${fmt(letterItems[0].other)}.
-Sizdan olishni davom ettirmoqchimiz. Shu narxlarga yaqinlashtirib bera olasizmi?</div>
-  </div></section>
-
-  <section class="band"><div class="wrap">
-    <h2>Misol: namuna do'kon (o'ylab topilgan ma'lumot)</h2>
-    <div class="bigs">
-      <div><div class="big num">${mln(op.total)} so'm</div><p class="muted">bir oyda ortiqcha to'langan (${op.n} ta nakladnoy bo'yicha)</p></div>
-      <div><div class="big num">${dp.length} ta</div><p class="muted">tovar ${ds.length} ta yetkazib beruvchining ro'yxatidan bitta jadvalga yig'ildi</p></div>
-      <div><div class="big num">${letterItems.length} ta</div><p class="muted">tovarni asosiy yetkazib beruvchi boshqalardan qimmat sotyapti</p></div>
-    </div>
-    <p class="muted" style="margin-top:8px">Bu raqamlar haqiqiy emas, namuna ma'lumotdan hisoblangan. Oilaviy avtoehtiyot qismlar do'konimizning haqiqiy raqamlari bilan almashtiriladi.</p>
-  </div></section>
-
-  <section class="band"><div class="wrap">
-    <h2>Kimlar uchun</h2>
-    <div class="cards3">
-      <div class="card"><h3>Avtoehtiyot qismlar do'koni</h3><p class="muted">Bir nechta ulgurji yetkazib beruvchidan mol oladigan, har hafta yangi narx ro'yxati keladigan do'konlar. Taqqos aynan shular uchun boshlangan.</p></div>
-      <div class="card"><h3>Kichik ulgurji savdo</h3><p class="muted">Bir tovarni 3-4 joydan olish mumkin bo'lgan har qanday savdo: qurilish mollari, maishiy kimyo, oziq-ovqat.</p></div>
-      <div class="card"><h3>Xarid bilan shug'ullanuvchi xodim</h3><p class="muted">Kimdan qancha olishni hal qiladigan odam. Excel bilan soatlab o'tirish o'rniga bir necha daqiqada tayyor jadval oladi.</p></div>
-    </div>
-  </div></section>
-
-  <section class="band band-soft"><div class="wrap">
-    <h2>Nimani olasiz</h2>
-    <div class="cards3">
-      <div class="card"><h3>Bitta toza jadval</h3><p class="muted">Turli formatdagi ro'yxatlar o'rniga hamma narx bir joyda, bir xil nomlar bilan.</p></div>
-      <div class="card"><h3>Ortiqcha to'lov raqami</h3><p class="muted">«Qimmatroq olyapman shekilli» emas, aniq summa: qaysi yetkazib beruvchida, qaysi tovarda, qancha.</p></div>
-      <div class="card"><h3>Tayyor xat</h3><p class="muted">Hamkoringiz bilan munosabatni buzmasdan narx tushirishni so'raydigan xat. Nusxalab, Telegramga tashlaysiz.</p></div>
-      <div class="card"><h3>Vaqt</h3><p class="muted">Ro'yxatlarni qo'lda solishtirishga ketadigan soatlar o'rniga bir necha daqiqa.</p></div>
-      <div class="card"><h3>Nasiya saqlanadi</h3><p class="muted">Yetkazib beruvchini almashtirish shart emas. Undan arzonroq olish maqsad.</p></div>
-      <div class="card"><h3>Hech narsa o'rnatmaysiz</h3><p class="muted">Brauzerda ochiladi: telefonda ham, kompyuterda ham.</p></div>
-    </div>
-  </div></section>
-
-  <section class="band band-soft"><div class="wrap">
-    <h2>Ma'lumotingiz faqat sizniki</h2>
-    <p class="muted" style="max-width:46em;font-size:17px">Narxlaringizni boshqa hech kim ko'rmaydi. Viloyat narxlariga faqat roziligingiz bilan qo'shiladi: nomingiz chiqmaydi, narx kamida 5 do'konda bo'lsagina ko'rsatiladi.</p>
-  </div></section>
-
-  <section class="band" id="narx"><div class="wrap">
-    <h2>Necha pul turadi</h2>
-    <div class="price-cards">
-      <div class="card hl"><h3>Boshlash — 0 so'm</h3><p>Boshida bepul. Taqqos sizga to'lovdan kamida 5 barobar ko'p pul tejab bergandan keyingina to'laysiz.</p></div>
-      <div class="card"><h3>Do'kon — 79 000 so'm / oy</h3><p class="muted">Cheksiz ro'yxat, savdolashish xatlari, har oy hisobot.</p></div>
-    </div>
-    <div class="actions"><a class="btn btn-main" href="#yuklash">Sinab ko'rish</a></div>
-  </div></section>
-
-  <section class="band band-soft" id="savollar"><div class="wrap">
-    <h2>Ko'p so'raladigan savollar</h2>
-    <div class="faq">
-      ${[
-        ['Qanday formatdagi ro\'yxatni yuklasam bo\'ladi?', 'Rasm (JPG, PNG), Excel (XLSX, XLS), CSV yoki oddiy matn. Telegram postni nusxalab, matn maydoniga qo\'yish mumkin. Rus va o\'zbek tilida, qisqartma va xatolar bilan bo\'lsa ham o\'qiydi.'],
-        ['Sun\'iy intellekt xato qilsa-chi?', 'Ikkilangan joylarni Taqqos belgilab qo\'yadi. Jadvalda «Nega bir tovar?» tugmasini bosib, sababini ko\'rasiz va «To\'g\'ri» yoki «Bu boshqa tovar» deysiz. Narxlarni xatga qo\'yishdan oldin ko\'zdan kechirib chiqing.'],
-        ['Yetkazib beruvchim boshqalarning nomini bilib qoladimi?', 'Yo\'q. Xatda «boshqa joyda» deb yoziladi, boshqa yetkazib beruvchilarning nomi chiqmaydi.'],
-        ['Xatni Taqqos o\'zi yuboradimi?', 'Yo\'q. Xat tayyor bo\'ladi, siz uni o\'qib, kerak bo\'lsa tuzatib, o\'zingiz yuborasiz.'],
-        ['Narxlarimni kim ko\'radi?', 'Faqat siz. Viloyat narxlariga faqat roziligingiz bilan, nomingizsiz qo\'shiladi va narx kamida 5 do\'konda bo\'lsagina ko\'rsatiladi.'],
-        ['Hozir nimani sinab ko\'rsam bo\'ladi?', '«Namuna ro\'yxatlar bilan sinash» tugmasi o\'ylab topilgan 5 ta yetkazib beruvchi bilan butun yo\'lni ko\'rsatadi: jadval, ortiqcha to\'lov va xat. O\'z faylingizni o\'qitish sun\'iy intellekt ulangan sahifada ishlaydi.'],
-        ['Telegram bot bo\'ladimi?', 'Ha, rejada bor: ro\'yxatni to\'g\'ridan-to\'g\'ri botga tashlash mumkin bo\'ladi.']
-      ].map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}
-    </div>
-  </div></section>`;
+/* Three receipts use exactly the same offers as the comparison table. */
+const picks = ['p31','p8','p27'].map(id => D.products.find(p=>p.id===id));
+const arrow = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>';
+const brand = '<svg viewBox="0 0 40 36" width="36" height="33" aria-hidden="true"><path fill="currentColor" d="M6 2h34l-5 9H1zm7 12h12L15 34H3z"/><path fill="#f6ce35" d="M28 14h6l-10 20h-6z"/></svg>';
+function receipt(p){
+ const low=best(p).price;
+ return `<div class="slip"><small>TAQQOS &nbsp; / &nbsp; NAMUNA <span>UZS</span></small>
+ <strong>${esc(p.name.replace("to'plami","to‘plami"))}</strong>
+ <div class="lines">${D.suppliers.map(s=>`<div class="${p.offers[s.id].price===low?'win':''}">${esc(s.name)}<b>${fmt(p.offers[s.id].price)}</b></div>`).join('')}</div>
+ <div class="delta">Narx farqi <b>${fmt(worst(p)-low)} so‘m</b></div>
+ <svg class="barcode" viewBox="0 0 120 20" preserveAspectRatio="none" aria-hidden="true">${[...p.code].map((c,i)=>`<path d="M${i*15} 0v20m4-20v20m${3+Number(c)%4}-20v20m3-20v20" stroke="currentColor" stroke-width="${1+(Number(c)%2)}"/>`).join('')}</svg><center>${p.code}</center></div>`;
+}
+V.bosh=()=>{
+ const prev=ST;
+ ST={...blank(),...D};
+ const op=overpay(), gaps=gapItems('anvar');
+ ST=prev;
+ const item=gaps.find(x=>x.p.id==='p4')||gaps[0];
+ const labels=['Excel','Telegram','Rasm'];
+ const product=D.products[5];
+ return `<section class="intro wrap">
+ <div class="rail"><div class="label">Ulgurji xaridlar uchun AI</div><span class="ref">01 &nbsp; / &nbsp; Narxlar katalogi</span><span>TQ–01 &nbsp; · &nbsp; 2026</span></div>
+ <svg class="ruler" aria-hidden="true" viewBox="0 0 1200 12" preserveAspectRatio="none" stroke="currentColor"><path stroke-width=".8" d="${Array.from({length:121},(_,j)=>'M'+j*10+' 0v'+(j%10===0?12:j%5===0?7:3)).join('')}"/></svg>
+ <h1 class="plateTitle">Bir tovar. <i>Besh narx.</i></h1>
+ <div class="pitch"><div class="ref">01.1 <span>Taqqoslash</span></div>
+ <p>Rasm, Excel va Telegramdagi narxlarni bitta jadvalda solishtiring. Kim arzonroq sotayotganini Taqqos ko‘rsatadi.</p>
+ <div class="launch"><button class="btn btn-main" id="try">Demoni ko‘rish ${arrow}</button><a href="#yuklash">Ro‘yxat yuklash <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V3m-6 6 6-6 6 6M4 15v6h16v-6"/></svg></a></div>
+ </div>
+ <div class="stage">
+ <div class="sun">${engraving()}</div>
+ <div class="machine"><div class="printer" aria-hidden="true"><svg viewBox="0 0 440 194" role="img" aria-label="Taqqos termoprinteri" stroke="#1e231f" stroke-width="1.6" fill="#f6f4eb" stroke-linejoin="round">
+<rect x="4" y="14" width="432" height="168" rx="2"/>
+<rect x="10" y="20" width="420" height="156" rx="2" stroke-width=".85"/>
+<path d="M10 100H430M27 20V100M413 20V100M27 88H413" fill="none" stroke-width=".9"/>
+<g stroke-width="1">${Array.from({length:24},(_,j)=>'<path d="M'+(202+j*5)+' 41v26"/>').join('')}</g>
+<g fill="#1e231f" stroke="none"><text x="48" y="64" font-family="Plex" font-size="24" font-weight="700" letter-spacing="-1">Taqqos</text><text x="130" y="63" font-family="Plex" font-size="10" letter-spacing=".7">TQ–01</text></g>
+<circle cx="350" cy="54" r="3.8" fill="#1e231f"/><circle cx="381" cy="54" r="12"/><path d="M377 50h8l-4 6Z" fill="#1e231f" stroke="none"/>
+<rect x="50" y="117" width="340" height="28" rx="2"/><rect x="60" y="125" width="320" height="12" rx="1" fill="#1e231f"/>
+<g stroke-width="1" fill="none"><circle cx="29" cy="157" r="5"/><path d="M26 160l6-6M408 160l6-6"/><circle cx="411" cy="157" r="5"/>
+<path d="M4 6H436M4 1v10M436 1v10M8 6l6-2v4ZM432 6l-6-2v4ZM32 131h12m352 0h12"/></g></svg>
+</div>
+ <span class="figureNote a">Fig. 01</span><span class="figureNote b">UZS</span>
+ <div class="paper"><div class="feed" aria-live="polite">${receipt(picks[0])}</div></div>
+ </div>
+ </div><div class="index"><div class="ref">01.2 <span>Namuna</span></div>
+ ${picks.map((p,j)=>`<button type="button" data-pick="${j}" aria-pressed="${j===0}"><span>0${j+1}</span><b>${esc(p.name.split(' — ')[0].replace("to'plami","to‘plami"))}</b><small>${p.code}</small></button>`).join('')}
+ <div class="dial"><button aria-label="Oldingi tovar" id="prev">${arrow}</button><span>01 / 03</span><button aria-label="Keyingi tovar" id="next">${arrow}</button></div>
+ </div></section>
+ <div class="wrap"><div class="boundary"><a href="#qanday">${arrow} Pastga suring</a><span>Namuna &nbsp; / &nbsp; Avtoehtiyot qismlar</span></div></div>
+ <section id="qanday" class="dark"><div class="wrap chapters">
+ <div class="sticky"><div class="label"><i></i> 02 &nbsp; / &nbsp; Qanday ishlaydi</div><h2>Bir tovar,<br>turli nomlar.</h2><p>Bir xil detalning nomi har bir ro‘yxatda boshqacha. AI nomi va zavod kodini tekshirib, moslarini birlashtiradi.</p></div>
+ <div class="stepsStory">
+ <article><small>01 &nbsp; / &nbsp; RO‘YXATLAR</small><h3>Narxlarni yuboring.</h3>
+ ${D.suppliers.slice(0,3).map((s,i)=>`<div class="source"><b>${labels[[0,2,1][i]]}</b>${esc(product.offers[s.id].raw)}</div>`).join('')}</article>
+ <article><small>02 &nbsp; / &nbsp; TAQQOSLASH</small><h3>${esc(product.name)}</h3>
+ ${D.suppliers.slice(0,3).map(s=>`<div class="offer"><span>${s.name}</span><b>${fmt(product.offers[s.id].price)} so‘m</b><i style="width:${100*product.offers[s.id].price/worst(product)}%"></i></div>`).join('')}
+ <p>Shubhali mosliklarni o‘zingiz tasdiqlaysiz.</p></article>
+ <article><small>03 &nbsp; / &nbsp; MUZOKARA</small><h3>Hamkoringiz bilan savdolashing.</h3>
+ <blockquote>Assalomu alaykum, Anvar aka! ${esc(item.p.name)} sizda ${fmt(item.mine)} so‘m. Boshqa joyda ${fmt(item.other)} so‘mga taklif qilishyapti. Narxni shunga yaqinlashtira olasizmi?</blockquote>
+ <p>Taqqos raqobatchi nomini aytmasdan, o‘zbekcha yoki ruscha xat tayyorlaydi.</p></article>
+ </div></div></section>
+ <section class="total"><div class="wrap"><div class="label">03 &nbsp; / &nbsp; Namuna do‘kon &nbsp; / &nbsp; ${op.n} ta nakladnoy</div>
+ <h2>Bir oylik narx farqi</h2><div class="sumBig"><span data-value="${op.total}">${fmt(op.total)}</span> <small>so‘m</small></div>
+ <p>${D.products.length} ta tovar va ${D.suppliers.length} ta yetkazib beruvchi bo‘yicha hisoblangan misol. Yetkazish, nasiya va eng kam buyurtma hisobga olinmagan.</p>
+ <button class="btn btn-main" id="calc">Hisobni tekshirish ${arrow}</button></div></section>
+ <div class="tape" aria-hidden="true"><div>${Array(2).fill('<span>'+D.products.slice(4,11).map(p=>esc(p.name)+' &nbsp; · &nbsp; ').join('')+'</span>').join('')}</div></div>
+ <section class="wrap rates" id="narx"><div><div class="label"><i></i> 04 &nbsp; / &nbsp; Tariflar</div><h2>Necha pul<br>turadi?</h2><div class="minimum" aria-hidden="true">min(737&nbsp;000; <span>658 000<svg viewBox="0 0 120 50" preserveAspectRatio="none"><ellipse cx="60" cy="25" rx="56" ry="20" transform="rotate(-4 60 25)"/></svg></span>; 680&nbsp;000; 721&nbsp;000; 708&nbsp;000) = 658&nbsp;000</div></div><div>
+ <article><h3>Boshlash <b>0 so‘m</b></h3><p>Oylik to‘lovdan kamida besh baravar ko‘p tejaganingizdan keyin to‘laysiz.</p></article>
+ <article><h3>Do‘kon <b>79 000 so‘m / oy</b></h3><p>Cheksiz ro‘yxat, savdolashish xatlari va har oy hisobot.</p></article>
+ <a href="#yuklash" class="btn btn-main">Sinab ko‘rish ${arrow}</a>
+ <details><summary>Ma’lumotlarim qayerda saqlanadi?</summary><p>Jadval brauzeringizda saqlanadi. Jonli tahlilda hujjatlar AI xizmatiga yuboriladi. Viloyat sahifasida faqat namuna narxlari bor.</p></details></div></section>`;
 };
 
 /* ---------- 2. Ro'yxat yuklash ---------- */
@@ -233,7 +171,7 @@ V.yuklash = () => `
     <div class="up-grid">
       <div>
         <label class="drop" id="drop" for="fin">
-          <div style="font-size:34px">⬆</div>
+          <div style="font-size:34px"><svg width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V3m-6 6 6-6 6 6M4 15v6h16v-6"/></svg></div>
           <b>Fayllarni shu yerga tashlang yoki tanlang</b>
           <div class="icons"><span class="chip">Rasm</span><span class="chip">Excel</span><span class="chip">Telegram</span></div>
         </label>
@@ -568,7 +506,7 @@ V.tejash = () => {
     <h1>O'tgan oy qancha ortiqcha to'ladingiz?</h1>
     <p class="muted" style="font-size:18px">Yetkazib beruvchilardan olgan nakladnoylaringizni tashlang. Telefonda tushirilgan rasm ham bo'ladi.</p>
     ${ST.source === 'namuna' ? `<div class="demo-box" style="margin:20px 0"><h3>Namuna nakladnoylar</h3><p style="opacity:.85">O'tgan oyning ${D.invoices.length} ta nakladnoyi (namuna do'kon).</p><button class="btn" id="b-inv-namuna">Namuna nakladnoylar bilan hisoblash</button></div>` : ''}
-    <label class="drop" for="iin" id="idrop"><div style="font-size:34px">🧾</div><b>Nakladnoy rasmlarini shu yerga tashlang yoki tanlang</b><div class="muted" style="font-size:14px;margin-top:6px">JPG yoki PNG</div></label>
+    <label class="drop" for="iin" id="idrop"><div style="font-size:34px">№</div><b>Nakladnoy rasmlarini shu yerga tashlang yoki tanlang</b><div class="muted" style="font-size:14px;margin-top:6px">JPG yoki PNG</div></label>
     <input type="file" id="iin" multiple accept="image/jpeg,image/png,image/webp" hidden>
     <div class="files" id="ifiles"></div>
     <div id="inv-msg"></div>
@@ -803,11 +741,412 @@ function emptyPage(h, p, href, btn) {
 const APP = ['yuklash', 'oqish', 'jadval', 'tejash', 'xat', 'natija'];
 const BIND = { yuklash: bindYuklash, jadval: bindJadval, tejash: bindTejash, xat: bindXat, natija: bindNatija, viloyat: bindViloyat };
 function go(h, force) { if (location.hash === '#' + h && force) render(); else location.hash = h; }
+let cleanup=()=>{};
+const menu=$('#menu'), nav=$('#topnav');
+function toggleNav(open){
+ nav.classList.toggle('open',open);
+ menu.setAttribute('aria-expanded', String(open));
+}
+menu.onclick=()=>toggleNav(!nav.classList.contains('open'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleNav(false)});
+document.addEventListener('click',e=>{
+ if(!menu.contains(e.target))toggleNav(false);
+ const a=e.target.closest('a');
+ if(a && a.hash===location.hash && ['#qanday','#narx','#bosh'].includes(a.hash)){
+  e.preventDefault();
+  (a.hash==='#bosh'?document.body:$(a.hash)).scrollIntoView();
+ }
+});
+$('.logo').innerHTML=brand+'Taqqos';
+$('#top-cta').innerHTML='Boshlash '+arrow;
+/* One reusable ink plate. Every digit is separate from the stamped body. */
+const sky=document.createElement('div');
+sky.id='world';
+sky.setAttribute('role','presentation');
+document.body.append(sky);
+/* Engraved receipt seal and continuous registration lines. */
+function engraving(band=false){
+ const paths=[];
+ for(let j=0;j<(band?10:14);j++){
+  const points=[],n=band?400:840;
+  for(let i=0;i<=n;i++){
+   const t=i/n*Math.PI*2;
+   const r=166+41*Math.cos(13*t+j*.22)+11*Math.cos(26*t+j*.42);
+   const x=band?i/n*600:240+r*Math.cos(t);
+   const y=band?12+9*Math.sin(14*t+j*.39)*Math.cos(3*t):240+r*Math.sin(t);
+   points.push((i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1));
+  }
+  paths.push('<path pathLength="1" d="'+points.join('')+'"/>');
+ }
+ return '<svg aria-hidden="true" class="'+(band?'ornament':'seal')+'" viewBox="'+(band?'0 0 600 24':'0 0 480 480')+'" fill="none" stroke="currentColor" stroke-width=".65"><g>'+paths.join('')+'</g></svg>';
+}
+const keyGrid=Array.from({length:16},(_,i)=>'<circle cx="'+(19+20.6*(i%4))+'" cy="'+(46+18*Math.floor(i/4))+'" r="6.8" fill="'+(i===15?'#f6ce35':'#f6f4eb')+'"/>').join('');
+const inkPlate=`<svg width="0" height="0" style="position:absolute"><defs><symbol id="calculatorInk" viewBox="0 0 100 114">
+<g stroke="#1e231f" stroke-width="1.6" fill="#e9e9e1"><rect x="2" y="2" width="96" height="110" rx="2"/><rect x="11" y="10" width="78" height="23" rx="1" fill="#fcfcf7"/><g stroke-width="1.15">${keyGrid}</g><path stroke-width="1.25" d="M77 46h8m-4-4v8m-4 14h8m-7 15 6 6m-6 0 6-6m-7 19h8m-8 3h8"/></g></symbol></defs></svg>`;
+const inkMedia=matchMedia('(prefers-reduced-motion: reduce)');
+const narrow=matchMedia('(max-width: 760px)');
+const math=['737 000 − 658 000 = 79 000','Δ = max − min','(a − b) ÷ a × 100%','tejash = Σ (narx − eng arzon narx) × miqdor','+  −  ×  ÷  =','%  Σ  √  π  Δ','√','π','Σ','÷','×'];
+const zones=[[44,20],[2,59],[95,73],[30,86],[49,65],[77,14],[7,13],[69,90],[37,46],[55,85],[21,61],[97,30],[60,38],[14,79],[85,54],[48,42]];
+const equations=[[22,17],[44,74],[78,86],[34,56],[92,19],[3,42],[33,76],[63,25],[14,47],[70,66],[57,12]];
+let flies=[],frameId,clock=0,last=0,px=0,py=0,aimX=0,aimY=0,locked='',areas=[],darkBand,stickyBox,inkHome=false;
+const loop=(n,m)=>(n%m+m)%m;
+function lockInk(number){
+ if(locked)return;
+ locked=fmt(number);
+ sky.querySelectorAll('text').forEach(screen=>screen.textContent=locked);
+ sky.classList.add('locked');
+}
+function measureInk(){
+ const bounds=e=>{const r=e.getBoundingClientRect();return [r.left,r.top+scrollY,r.right,r.bottom+scrollY]};
+ areas=[...view.querySelectorAll('.pitch h1 > span,.pitch p,.pitch .label,.launch,.stepsStory article,.total .label,.total h2,.sumBig,.total p,.total button,.rates>div,.boundary,.dial')].map(bounds);
+ const band=$('.dark');
+ darkBand=band?bounds(band):null;
+ stickyBox=$('.sticky');
+}
+/* Shared effects surface, switchable synthesized audio and pointer ink */
+const ui=document.createElement('div');
+ui.innerHTML=`<canvas id="effects" width="470" height="390" aria-hidden="true"></canvas><div id="pen" aria-hidden="true"></div>`;
+document.body.append(ui);
+const canvas=$('#effects'),g=canvas.getContext('2d'),pen=$('#pen'),sound=$('#sound');
+let ac,enable=false,parts=[],burstFrame,cx,cy,mouseX=-900,mouseY=-900,velocity=0,oldY=0,dist=0,marquee,odometer,observe,auto,stampTimer;
+function play(ding=false){
+ if(!enable||!ac||document.hidden)return;
+ for(const freq of ding?[1180,1770]:[530]){
+  const osc=ac.createOscillator(),gain=ac.createGain(),t=ac.currentTime;
+  osc.frequency.value=freq;gain.gain.setValueAtTime(ding?.046:.032,t);gain.gain.exponentialRampToValueAtTime(.0001,t+(ding?.52:.045));
+  osc.connect(gain).connect(ac.destination);osc.start();osc.stop(t+.55);
+ }
+}
+sound.onclick=()=>{
+ if(!window.AudioContext)return;
+ ac??=new AudioContext();ac.resume();enable=!enable;sound.setAttribute('aria-pressed',enable);play();
+};
+function pop(x,y,kind){
+ if(inkMedia.matches)return;
+ cancelAnimationFrame(burstFrame);cx=x;cy=y;canvas.style.transform='translate3d('+(cx-235)+'px,'+(cy-195)+'px,0)';
+ const big=kind==='cash',ink=kind==='ink',start=performance.now();
+ parts=Array.from({length:big?(innerWidth<760?10:18):ink?6:12},(_,j)=>{
+  const a=Math.random()*Math.PI*2,r=(ink?44:big?184:92)*(.3+Math.random()*.7);
+  return [Math.sin(a)*r,Math.cos(a)*r*.68,2+Math.random()*3,j%10];
+ });
+ function draw(now){
+  const t=Math.min(1,(now-start)/(big?760:ink?400:580)),p=1-(1-t)**3;
+  g.clearRect(0,0,470,390);
+  if(t>=1||document.hidden)return;
+  g.globalAlpha=1-t*t;
+  parts.forEach(([dx,dy,r,n])=>{
+   const a=235+dx*p,b=195+dy*p+(ink?0:84*t*t-44*p);
+   g.fillStyle=ink?'#343931':n%2?'#1e231f':'#5a6056';
+   if(ink||big&&n%3===0){
+    g.beginPath();g.arc(a,b,ink?r*.67:r*2,0,7);
+    if(!ink){g.fillStyle='#f6ce35';g.lineWidth=2;g.stroke()}g.fill();
+   }else{g.font='bold '+(r*4+6)+'px Plex';g.fillText(n,a,b)}
+  });
+  burstFrame=requestAnimationFrame(draw);
+ }
+ burstFrame=requestAnimationFrame(draw);
+}
+function center(el,kind){
+ const r=el.getBoundingClientRect();pop(r.left+r.width/2,r.top+r.height/2,kind)
+}
+function react(el,keys,ms,delay=0){
+ if(!el)return;
+ return el.animate(inkMedia.matches?[{opacity:.5},{opacity:1}]:keys,{duration:inkMedia.matches?180:Math.min(900,Math.max(400,ms)),delay:inkMedia.matches?0:delay,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'});
+}
+const dots=Array.from({length:6},()=>{const e=document.createElement('i');e.className='inkdot';document.body.append(e);return e});
+let dot=0;
+document.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||inkMedia.matches||narrow.matches)return;
+ mouseX=e.clientX;mouseY=e.clientY;
+ document.body.classList.toggle('usingPen',!e.target.closest('input,textarea,select'));
+ pen.classList.toggle('ring',!!e.target.closest('.lines b,.num,.p,.offer b,.rates h3 b,.minimum,.sumBig'));
+ pen.style.transform='translate3d('+mouseX+'px,'+(mouseY-27)+'px,0)';
+ const d=dots[dot++%dots.length];d.style.transform='translate('+mouseX+'px,'+mouseY+'px)';
+ d.getAnimations().forEach(a=>a.cancel());d.animate([{opacity:.64},{opacity:0}],{duration:145,fill:'forwards'});
+ const el=e.target.closest('.btn,.page .card,.rates article');
+ if(!el)return;
+ const r=el.getBoundingClientRect(),x=(mouseX-r.left)/r.width-.5,y=(mouseY-r.top)/r.height-.5;
+ el.style.transform=el.matches('.btn')?'translate('+x*6+'px,'+y*4+'px)':'translateY('+(-2*Math.abs(x))+'px)';
+ el.onpointerleave=()=>{const from=el.style.transform;el.style.transform=el.style.boxShadow='';react(el,[{transform:from},{transform:'none'}],210)};
+},{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>{mouseX=-900;document.body.classList.remove('usingPen')});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.btn,.dial button,.seg button,#menu,#sound');
+ if(!b)return;
+ react(b,[{translate:'0 2px'},{translate:'0 0'}],290);
+ if(e.detail)pop(e.clientX,e.clientY,'ink');
+ if(b!==sound)play();
+},true);
+function stamp(active=true){
+ clearTimeout(stampTimer);
+ const slip=$('.slip');
+ if(!slip)return;
+ const mark=document.createElement('span');mark.className='stamp';mark.textContent='ENG ARZON';
+ slip.append(mark);
+ stampTimer=setTimeout(()=>{
+  if(!mark.isConnected)return;
+  mark.classList.add('visible');
+  react(mark,[{scale:'2.5',opacity:0},{scale:'.92',opacity:1,offset:.63},{scale:'1.06'},{scale:'1'}],330);
+  if(active&&!document.hidden&&mark.getBoundingClientRect().bottom>0){
+   setTimeout(()=>{if(mark.isConnected){center(mark,'ink');play(true);react($('.intro'),[{translate:'0 0'},{translate:'3px -2px'},{translate:'-2px 1px'},{translate:'0 0'}],144)}},185);
+  }
+ },inkMedia.matches?0:720);
+}
+function land(n){
+ const result=+n.dataset.value;
+ n.textContent=fmt(result);lockInk(result);
+ center(n,'cash');play(true);
+ for(const f of flies)if(f.calc){
+  react(f.el,[{translate:'0 0'},{translate:'0 -20px'},{translate:'0 0'}],490);
+  react(f.el.querySelector('.glow'),[{opacity:0},{opacity:1},{opacity:0}],460);
+ }
+}
+function roll(n){
+ const total=fmt(+n.dataset.value);
+ n.setAttribute('aria-label',total);
+ if(inkMedia.matches){land(n);return}
+ n.innerHTML=[...total].map(c=>c===' '?' ':('<span class="reel" aria-hidden="true"><i>'+Array.from({length:11},(_,j)=>'<b>'+((+c+j)%10)+'</b>').join('')+'</i></span>')).join('');
+ const reels=[...n.querySelectorAll('i')];
+ reels.forEach((r,j)=>{
+  const a=r.animate([{transform:'translateY(0)'},{transform:'translateY(-91.2%)',offset:.84},{transform:'translateY(-90.90909%)'}],{duration:560+j*54,easing:'cubic-bezier(.18,.6,.3,1)',fill:'forwards'});
+  if(j===reels.length-1)a.onfinish=()=>{if(n.isConnected)land(n)};
+ });
+}
+function dress(){
+ clearInterval(auto);observe?.disconnect();
+ marquee=$('.tape div');
+ const edge=engraving(true);
+ view.querySelectorAll('.stepsStory article,.rates>div:last-child,.page .demo-box').forEach(e=>e.insertAdjacentHTML('afterbegin',edge));
+ observe=new IntersectionObserver(entries=>{
+  for(const ent of entries){
+   if(!ent.isIntersecting)continue;
+   const el=ent.target;observe.unobserve(el);
+   if(el.matches('[data-value]'))roll(el);
+   else if(el.matches('.ornament,.seal')){
+    if(!inkMedia.matches)el.querySelector('g').animate([{strokeDasharray:'1',strokeDashoffset:1},{strokeDasharray:'1',strokeDashoffset:0}],{duration:880,easing:'cubic-bezier(.22,.8,.32,1)'});
+   }
+   else if(el.matches('.minimum'))el.classList.add('mark');
+   else el.querySelectorAll('.word').forEach((word,j)=>react(word,[{clipPath:'inset(0 0 100% 0)',transform:'translateY(.22em)',opacity:.15},{clipPath:'inset(0 0 0% 0)',transform:'none',opacity:1}],640,j*65));
+  }
+ },{rootMargin:'0px 0px -3% 0px'});
+ view.querySelectorAll('h1,.rates h2,.total h2,.sticky h2,.stepsStory h3').forEach(h=>{
+  const walker=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),nodes=[];
+  while(walker.nextNode())nodes.push(walker.currentNode);
+  for(const node of nodes){
+   if(node.parentNode.tagName==='EM')continue;
+   const frag=document.createDocumentFragment();
+   node.data.split(/(\s+)/).forEach(w=>{
+    if(!w.trim()){frag.append(w);return}
+    const word=document.createElement('span');word.className='word';word.textContent=w;frag.append(word)
+   });node.replaceWith(frag);
+  }
+  observe.observe(h);
+ });
+ view.querySelectorAll('.ornament,.seal,.minimum,[data-value]').forEach(el=>observe.observe(el));
+}
+function calculate(f){
+ if(f.running)return;
+ f.running=true;
+ const el=f.el,screen=el.querySelector('text'),value=screen.textContent;
+ let k=0;
+ el.classList.add('busyKey');
+ const tick=setInterval(()=>{
+  play();k++;
+  if(!inkMedia.matches)screen.textContent=fmt(100000+Math.random()*700000);
+  if(k<5)return;
+  clearInterval(tick);screen.textContent=locked||value;el.classList.remove('busyKey');
+  if(!el.isConnected)return;
+  center(el,'digits');
+  react(el,[{scale:'1'},{scale:'1'},{scale:'.01'}],200).onfinish=()=>{
+   f.shift=loop((f.shift||0)+.39,1);f.running=false;
+   react(el,[{scale:'.05'},{scale:'1'}],430);
+  }
+ },76);
+}
+
+function mountInk(home){
+ inkHome=home;
+ cancelAnimationFrame(frameId);last=0;
+ const small=narrow.matches;
+ const prices=[fmt(best(picks[0]).price),fmt(worst(picks[0])-best(picks[0]).price),fmt(+$('.sumBig span')?.dataset.value||7084000)];
+ sky.innerHTML=inkPlate;
+ sky.classList.toggle('locked',!!locked);
+ flies=[];
+ for(const type of ['calculator','formula']){
+ const calc=type==='calculator';
+ const count=calc?(small?5:9):(small?3:6);
+ for(let i=0;i<count;i++){
+  const d=calc?[1,2,2,0,0,1,1,0,2,0,0,2,1,0,0,1][i]:i%3;
+  const el=document.createElement(calc?'button':'div');
+  el.className='fly '+(calc?'machineInk':'inkWord');
+  const [u,v]=(calc?zones:equations)[i];
+  if(calc){
+   el.style.width=(small?[29,35,43][d]:[52,70,Math.min(128,innerWidth*.086)][d])+'px';
+   el.innerHTML=`<svg viewBox="0 0 100 114" aria-hidden="true"><use href="#calculatorInk"/>
+   <path class="glow" d="M12 11H88V32H12Z"/>
+   <text style="fill:#20231e" x="84" y="26" text-anchor="end">${locked||prices[i%3]}</text>
+   <circle class="tap" cx="${19+20.6*(i%3)}" cy="${46+18*(i%4)}" r="5" fill="#343930"/>
+   <path d="M2 120v6m0-3h96m0-3v6M50 123v13" fill="none" stroke="currentColor" stroke-width="1"/>
+   <text x="50" y="150" text-anchor="middle" style="font-size:${Math.min(19,1100/parseFloat(el.style.width))}px">Fig. ${String(i+2).padStart(2,'0')}</text></svg>`;
+  }else{
+   el.style.fontSize=(small?13:17)+'px';
+   el.textContent=math[[1,0,2,3,1,0][i]];
+  }
+  sky.append(el);
+  flies.push({el,d,i,calc,u,v,text:calc?'':el.textContent,angle:(i%2?-1:1)*(calc?14+i%5*5:5+i%4*2)});
+ }}
+ for(const f of flies){f.w=f.el.offsetWidth;f.h=f.el.offsetHeight*1.25;
+ if(f.calc){f.el.setAttribute('aria-label','Kalkulyator');f.el.tabIndex=-1;f.el.onclick=()=>calculate(f)}
+ else f.el.setAttribute('aria-hidden','true')}
+ measureInk();
+ paintInk(performance.now());
+}
+function paintInk(now){
+ if(document.hidden)return;
+ const still=inkMedia.matches,dt=last?Math.min(.05,(now-last)/1000):0;
+ last=now;
+ const W=innerWidth,H=innerHeight,sy=scrollY,small=W<=760;
+ velocity=still?0:velocity*.84+Math.max(-4,Math.min(4,(sy-oldY)*.024));oldY=sy;
+ const skew=Math.max(-11,Math.min(11,velocity));
+ if(!still){clock+=dt*(1+Math.abs(skew)*.47);dist+=dt*(32+Math.abs(skew)*18)}
+ if(marquee&&!still)marquee.style.transform='translateX('+(-loop(dist,marquee.scrollWidth/2))+'px)';
+ const gap=Math.max(W/12,(W-1400)/2);
+ const taken=[];
+ for(const f of flies){
+  const {el,d,i,calc,w,h,text}=f;
+  const t=still?0:clock;
+  const phase=t*.57+i*3;
+  const side=i%2,rank=Math.floor(i/2);
+  const span=Math.max(H,700)*(small?1.85:2.15);
+  const ratio=calc?rank/(small?3:5)+(side?.34:.115):rank/(small?2:3)+(side?.08:.24);
+  let y=loop(span*(ratio+(f.shift||0))+H*.06-t*[5,9,14][d]-(still?0:sy*[.08,.14,.21][d]),span)-H*.03;
+  let x=(side?W:0)+(side?-1:1)*(calc?(d===2?gap*.23:gap*.48):gap*.50);
+  if(!still)x+=Math.sin(phase)*(small?5:13);
+  let alpha=calc?[.49,.84,1][d]:.64;
+  const night=darkBand&&y+sy>darkBand[1]&&y+sy<darkBand[3];
+  el.classList.toggle('night',!!night);
+  if(calc){
+   
+   const safe=gap-6-w*.52;
+   x=side?Math.max(x,W-safe):Math.min(x,safe);
+   if(taken.some(([sx,sy,sh])=>Math.abs(x-sx)<gap*2&&Math.abs(y-sy)<(h+sh)*.58))alpha=0;
+   if(alpha)taken.push([x,y,h]);
+   el.style.pointerEvents=alpha?'auto':'none';
+  }
+  if(!calc){
+   const long=true;
+   x=side?W-gap*.49:gap*.49;
+   if(!long&&small)alpha=0;
+   if(long){
+    const time=loop(t+i*2.5+4,13);
+    const part=still?text:text.slice(0,Math.floor(time*15));
+    if(el.textContent!==part)el.textContent=part;
+    if(time>10&&!still)alpha=0;
+    if(w>H*.65)alpha=0;
+   }
+   if(i%3===1&&!night)el.classList.add('correction');else el.classList.remove('correction');
+   for(const c of flies){
+    if(!c.calc)break;
+    if(Math.abs(c.x-x)<c.w*.69+h*.55&&Math.abs(c.y-y)<c.h*.67+(long?w:h)*.52)alpha=0;
+   }
+  }else{
+   const dodge=Math.max(0,1-Math.hypot(mouseX-x,mouseY-y)/(w+75));
+   f.push=(f.push||0)*.85+(still?0:dodge*2.4);
+   x+=(side?1:-1)*f.push;
+   y+=Math.sin(phase)*f.push;
+   f.x=x;f.y=y;
+   if(small&&y<90&&alpha)alpha=.45;
+  }
+  el.style.opacity=alpha;
+  el.style.transform='translate3d('+(x-w/2).toFixed(1)+'px,'+(y-h/2).toFixed(1)+'px,0)'+(calc?'':' rotate('+(side?90:-90)+'deg)');
+ }
+ if(!still)frameId=requestAnimationFrame(paintInk);
+}
+document.addEventListener('visibilitychange',()=>{
+ document.body.classList.toggle('inkPause',document.hidden);
+ cancelAnimationFrame(frameId);last=0;
+ if(!document.hidden)paintInk(performance.now());
+});
+let inkResize;
+window.addEventListener('resize',()=>{clearTimeout(inkResize);inkResize=setTimeout(()=>mountInk(inkHome),140)});
+inkMedia.addEventListener('change',()=>mountInk(inkHome));
+window.addEventListener('scroll',()=>{if(inkMedia.matches)paintInk(performance.now())},{passive:true});
+document.fonts.ready.then(()=>mountInk(inkHome));
+
+function bindHome(anchor){
+ let i=0, frame, ctx, smooth;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const stage=$('.stage'),feed=$('.feed');
+ function print(dir){
+  i=(i+dir+3)%3;
+  feed.innerHTML=receipt(picks[i]);stamp(dir!==0);
+  view.querySelectorAll('[data-pick]').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+  $('.dial span').textContent='0'+(i+1)+' / 03';
+  if(!reduced)$('.slip').animate([{transform:'translateY(-101%)'},{transform:'translateY(0)'}],{duration:600,easing:'cubic-bezier(.22,.7,.25,1)'});
+ }
+ view.querySelectorAll('[data-pick]').forEach((b,j)=>b.onclick=()=>print(j-i));
+ $('#prev').onclick=()=>print(-1);
+ $('#next').onclick=()=>print(1);
+ $('.index').onkeydown=e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();print(e.key==='ArrowRight'?1:-1)}
+ };
+ let x,y;
+ stage.ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY};
+ stage.ontouchend=e=>{
+  const t=e.changedTouches[0],dx=t.clientX-x;
+  if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(t.clientY-y))print(dx>0?-1:1);
+ };
+ function demo(calc){
+  if(ST.source==='jonli'&&ST.products.length&&!confirm('Namuna saqlangan jadvalingizni almashtiradi. Davom etasizmi?'))return;
+  filt={q:'',mode:'all',cat:''};
+  ST={...blank(),source:'namuna',suppliers:structuredClone(D.suppliers)};
+  if(calc){ST.products=structuredClone(D.products);ST.invoices=structuredClone(D.invoices)}
+  else runReq=true;
+  save();go(calc?'tejash':'oqish');
+ }
+ $('#try').onclick=()=>demo(false);
+ $('#calc').onclick=()=>demo(true);
+ const progress=()=>$('#progress').style.transform='scaleX('+Math.min(1,scrollY/Math.max(1,document.body.scrollHeight-innerHeight))+')';
+ addEventListener('scroll',progress,{passive:true});progress();
+ cleanup=()=>{
+  removeEventListener('scroll',progress);$('#progress').style.transform='';
+  cancelAnimationFrame(frame);smooth?.destroy();ctx?.revert();
+ };
+ if(reduced||anchor)stamp(false);
+ if(reduced)return;
+ if(!anchor)print(0);
+ auto=setInterval(()=>{
+  if(!feed.isConnected||document.hidden||inkMedia.matches||stage.getBoundingClientRect().bottom<150||stage.matches(':hover,:focus-within')||$('.index').matches(':hover,:focus-within'))return;
+  print(1);stamp(false);const lines=feed.querySelectorAll('.lines>div');lines.forEach((row,j)=>react(row,[{opacity:0,translate:'0 -4px'},{opacity:1,translate:'0 0'}],180,180+j*100));
+ },9500);
+ if(!(window.gsap && window.ScrollTrigger))return;
+ gsap.registerPlugin(ScrollTrigger);
+ if(window.Lenis && innerWidth>860 && matchMedia('(pointer:fine)').matches){
+  smooth=new Lenis({lerp:.135});
+  smooth.on('scroll',ScrollTrigger.update);
+  const tick=t=>{smooth.raf(t);frame=requestAnimationFrame(tick)};
+  frame=requestAnimationFrame(tick);
+ }
+ ctx=gsap.context(()=>{
+  if(!anchor){
+   gsap.from('.pitch > :not(h1)',{y:25,opacity:0,duration:.68,stagger:.065,ease:'power3.out'});
+   gsap.from('.sun',{scale:.94,opacity:0,duration:.8,ease:'expo.out'});
+   gsap.from('.machine',{y:-12,duration:.8,ease:'power3.out'});
+  }
+  gsap.to('.sun',{yPercent:14,ease:'none',scrollTrigger:{trigger:stage,start:'top 10%',end:'bottom top',scrub:true}});
+  document.querySelectorAll('.stepsStory article,.rates article').forEach(el=>{
+   gsap.from(el.children,{y:28,opacity:0,duration:.6,stagger:.095,scrollTrigger:{trigger:el,start:'top 86%',once:true}});
+  });
+  gsap.from('.offer i',{scaleX:0,stagger:.12,scrollTrigger:{trigger:'.offer',start:'top 95%',end:'bottom 54%',scrub:.4}});
+ });
+}
+
 function render() {
+  cleanup();cleanup=()=>{};toggleNav(false);
   document.querySelectorAll('.panel').forEach(p => p.parentElement.remove());
   let h = location.hash.slice(1) || 'bosh';
   let anchor = null;
-  if (h === 'qanday' || h === 'narx' || h === 'savollar') { anchor = h; h = 'bosh'; }
+  if (h === 'qanday' || h === 'narx') { anchor = h; h = 'bosh'; }
   if (!V[h]) h = 'bosh';
   if (h === 'oqish' && !runReq) { location.replace('#' + (ST.products.length ? 'jadval' : 'yuklash')); return; }
   if (h === 'oqish') runReq = false;
@@ -819,11 +1158,20 @@ function render() {
   const cur = h === 'oqish' ? 'yuklash' : h;
   document.querySelectorAll('#steps a').forEach(a => { const s = a.dataset.s; a.classList.toggle('on', s === cur); a.classList.toggle('done', order.indexOf(s) < order.indexOf(cur)); });
   BIND[h]?.();
+  view.querySelectorAll('label[for="fin"],label[for="iin"],label[for="rin"]').forEach(el=>{
+    el.tabIndex=0;
+    el.setAttribute('role','button');
+    el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}};
+  });
   if (inApp) $('#steps a.on')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   if (h === 'oqish') (ST.source === 'jonli' ? runJonli : runNamuna)();
   if (anchor) document.getElementById(anchor)?.scrollIntoView(); else window.scrollTo(0, 0);
+  dress();
+  mountInk(h==="bosh");
+  if(h==="bosh")bindHome(anchor);
 }
 addEventListener('hashchange', render);
 addEventListener('claude:export', e => e.detail.setRows?.('#tbl', ST.products.map(p => ({ Tovar: p.name, ...Object.fromEntries(ST.suppliers.map(s => [s.name, p.offers[s.id]?.price ?? ''])) }))));
 render();
 }
+
