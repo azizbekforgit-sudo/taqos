@@ -7,6 +7,8 @@
 
 ![Taqqos bosh sahifasi](rasmlar/1-bosh-sahifa.jpg)
 
+<p align="center"><img src="rasmlar/11-telefonda.jpg" alt="Bosh sahifa telefonda" width="280"><br><sub>Telefonda ham ishlaydi, hech narsa o'rnatish shart emas.</sub></p>
+
 > Rasmlardagi barcha yetkazib beruvchilar, narxlar va raqamlar **o'ylab topilgan namuna ma'lumot**.
 
 ---
@@ -16,6 +18,8 @@
 Kichik do'kon 5-20 ta yetkazib beruvchidan tovar oladi. Har biri narxini o'z shaklida yuboradi: biri daftarga yozib rasmga oladi, biri ruscha Excel, biri Telegram kanalga post. Bir tovar har ro'yxatda boshqacha yoziladi ("Kolodka Old Nexia3", "Колодки тормозные передние Нексия 3", "Nexia 3 old kolodka"). Yuzlab tovarni qo'lda solishtirib bo'lmaydi, shuning uchun do'kon egasi umuman solishtirmaydi va ortiqcha to'laydi.
 
 Asosiy fikr: do'kon yetkazib beruvchisini osongina almashtira olmaydi, chunki undan **nasiyaga** oladi. Shuning uchun Taqqos "boshqasiga o't" demaydi. U **"shu odamning o'zidan arzonroq ol"** deydi va savdolashish xatini tayyorlab beradi.
+
+![Bir tovar, turli nomlar: AI nomi va zavod kodini tekshirib, moslarini birlashtiradi](rasmlar/8-qanday-ishlaydi.jpg)
 
 ## Foydalanuvchi yo'li (saytdagi 6 qadam)
 
@@ -55,6 +59,14 @@ Qo'shimcha: "Viloyat narxlari" sahifasi kelajakdagi anonim narx indeksining namu
 **6. Savdolashish xati.** Hozirgi yetkazib beruvchiga tayyor Telegram xat (boshqa yetkazib beruvchilarning nomi aytilmaydi).
 
 ![Savdolashish xati](rasmlar/7-savdolashish-xati.jpg)
+
+**7. Natija.** Javob kelsa natija qanday ko'rinishining namunasi (o'ylab topilgan javob, haqiqiy javob hali yo'q).
+
+![Natija](rasmlar/9-natija.jpg)
+
+**Qo'shimcha: Viloyat narxlari.** Kelajakdagi anonim narx indeksining namunasi: narx kamida 5 do'konda bo'lsagina ko'rsatiladi.
+
+![Viloyat narxlari](rasmlar/10-viloyat-narxlari.jpg)
 
 ## AI qayerda va qanday ishlatilgan
 
